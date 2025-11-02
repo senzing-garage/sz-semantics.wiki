@@ -24,6 +24,7 @@ Effectively, this creates as a domain-specific [_thesaurus_](https://senzing.com
 
 _Namespace:_ <https://github.com/senzing-garage/sz-semantics/wiki/ns#>  
 _Suggested prefix:_ [`sz:`](https://prefix.cc/sz)  
+_Source:_ <https://github.com/senzing-garage/sz-semantics/blob/main/domain.ttl>  
 _Updated:_ 2015-11-02  
 _Authors:_ [Paco Nathan](https://github.com/ceteri), [Jessica Talisman](https://github.com/503jmt), [Jeff Butcher](https://github.com/jbutcher21)
 
@@ -182,8 +183,8 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
 
 | predicate | domain | range | definition |
 | --- | --- | --- | --- |
-| <a name="match_key" style="text-decoration: none">sz:match_key</a> | <a target="_blank" href="#Entity">sz:Entity</a> | <a target="_blank" href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a> | which features matched when a record last was processed individually |
-| <a name="match_level" style="text-decoration: none">sz:match_level</a> | <a target="_blank" href="#Entity">sz:Entity</a> | <a target="_blank" href="http://www.w3.org/2001/XMLSchema#integer">xsd:integer</a> | signifies how the source record contributes to this entity |
+| <a name="match_key" style="text-decoration: none">sz:match_key</a> | <a target="_blank" href="#Entity">sz:Entity</a> | <a target="_blank" href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a> | which features matched when a record last was processed individually; see [_MATCH-KEY vs. Why_](https://senzing.zendesk.com/hc/en-us/articles/360041332914-MATCH-KEY-vs-Why) |
+| <a name="match_level" style="text-decoration: none">sz:match_level</a> | <a target="_blank" href="#Entity">sz:Entity</a> | <a target="_blank" href="http://www.w3.org/2001/XMLSchema#integer">xsd:integer</a> | signifies how the source record contributes to this entity; see [_Understanding Match Levels](https://senzing.zendesk.com/hc/en-us/articles/360002043333-Understanding-Match-Levels) |
 | <a name="lemma_phrase" style="text-decoration: none">sz:lemma_phrase</a> | <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a> | <a target="_blank" href="http://www.w3.org/1999/02/22-rdf-syntax-ns#langString">rdf:langString</a> | the parsed, lemmatized noun phrase for an extracted entity |
 | <a name="ner_label" style="text-decoration: none">sz:ner_label</a> | <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a> | <a target="_blank" href="http://www.w3.org/2001/XMLSchema#boolean">xsd:boolean</a> | indicates whether the <code>skos:prefLabel</code> value can be used as an NER label |
 | <a name="member_of" style="text-decoration: none">sz:member_of</a> | <a target="_blank" href="#Person">sz:Person</a> | <a target="_blank" href="#Organization">sz:Organization</a> | indicates when a person is known to be a member of an organization; same as <a target="_blank" href="https://id.oclc.org/worldcat/ontology/memberOf">wco:memberOf</a> |
