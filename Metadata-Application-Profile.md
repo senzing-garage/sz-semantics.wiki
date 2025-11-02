@@ -1,5 +1,3 @@
-# Metadata Application Profile
-
 A metadata application profile (MAP) is a specification that describes how metadata standards are to be used in a specific application, project, or community context.
 
 * Instead of inventing an entirely new metadata schema, a MAP usually:
