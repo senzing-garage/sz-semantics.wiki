@@ -1,15 +1,189 @@
-A metadata application profile (MAP) is a specification that describes how metadata standards are to be used in a specific application, project, or community context.
+## Introduction
 
-* Instead of inventing an entirely new metadata schema, a MAP usually:
-* Selects elements from existing metadata standards (e.g., Dublin Core, Schema.org, MARC, MODS).
-* Refines the meaning of those elements (e.g., requiring that “creator” must be a person, not an organization).
-* Constrains usage (e.g., requiring certain fields, limiting values to controlled vocabularies).
-* Extends with local elements if needed.
+(**DRAFT**)
 
-It’s a bridge between general-purpose metadata standards and real-world practice in a given domain.
+The following provides a concise [SKOS-based taxonomy](https://www.w3.org/2004/02/skos/) used for representing the Senzing [_entity resolution_](https://senzing.com/what-is-entity-resolution/) (ER) results in the computable semantics of [RDF](https://www.w3.org/RDF/), based on the data mappings defined in the
+[_Senzing Entity Specification_](https://www.senzing.com/docs/entity_specification/).
 
+One intention is to provide a bridge into _controlled vocabularies_ used by Senzing partners, such as
+[NIEM](https://webb.github.io/NIEM.github.io/tips-and-tricks/domain-modeling-guide/basics/) by [OASIS Open](https://www.oasis-open.org/),
+[FollowTheMoney](https://followthemoney.tech/) by [OpenSanctions](https://www.opensanctions.org/docs/), and the
+[Beneficial Ownership Data Standard](https://standard.openownership.org/en/latest/index.html) by [Open Ownership](https://www.openownership.org/).
 
-Element | Source Standard | Obligation | Refinement | Controlled Vocabulary
--- | -- | -- | -- | --
-Title | Dublin Core: dc:title | Required | Main title only | Free text
-Creator | Dublin Core: dc:creator | Required | Must be Person | ORCID ID recommended
+Effectively, this creates as a domain-specific [_thesaurus_](https://senzing.com/library-science-ai-systems-thesaurus/), which may be used:
+
+  * to provide a "backbone" for constructing an
+[_Entity Resolved Knowledge Graph_](https://senzing.com/entity-resolved-knowledge-graphs/)
+  * within _information exchange_ workflows based on standards such as [NIEM](https://niemopen.org/)
+  * as a core component for developing a [_semantic layer_](https://enterprise-knowledge.com/what-is-a-semantic-layer-components-and-enterprise-applications/)
+  * to guide [_context engineering_](https://github.com/DerwenAI/strwythura) in AI applications
+	
+![ ](https://img.shields.io/github/v/tag/senzing-garage/sz-semantics)
+
+_Namespace:_ <https://github.com/senzing-garage/sz-semantics/wiki/ns#>  
+_Suggested prefix:_ [`sz:`](https://prefix.cc/sz)  
+_Updated:_ 2015-11-02  
+_Authors:_ [Paco Nathan](https://github.com/ceteri), [Jessica Talisman](https://github.com/503jmt), [Jeff Butcher](https://github.com/jbutcher21)
+
+### Purpose of this document
+
+A _metadata application profile_ (MAP) is a specification which describes how metadata standards should be used within a specific application, project, or community context.
+This provides a bridge between general-purpose metadata standards and the real-world practices for a given domain.
+Instead of inventing an entirely new metadata schema, a **MAP** serves to:
+
+* _select elements from existing metadata standards_ -- e.g., [SKOS](http://www.w3.org/2004/02/skos/core#), [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/), [BODS](https://standard.openownership.org/en/latest/standard/reference.html), etc.
+* _refine the meaning of the elements used_ -- e.g., require that `dcterms:creator` must be a person, not an organization.
+* _constrain usage_ -- e.g., requiring particular fields, limiting values to controlled vocabularies, etc.
+* _extend with local elements as needed_.
+
+---
+
+## Classes
+
+<table>
+  <tr>
+    <th colspan=2 style="text-align:center;"><a name="Entity" style="text-decoration: none">sz:Entity</a></th>
+  </tr>
+  <tr>
+    <th style="text-align:left;">URI:</th>
+    <td><code>https://github.com/senzing-garage/sz-semantics/wiki/ns#Entity</code></td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Definition:</th>
+    <td><em>Entity</em> is anything that can be considered, discussed, or observed; in this context, this is generally a <em>Person</em> or <em>Organization</em></td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Label:</th>
+    <td><em>Entity</em></td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Same as:</th>
+    <td>
+    <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
+    <a target="_blank" href="https://vocab.openownership.org/terms#Entity">bods:Entity</a>,
+    <a target="_blank" href="https://schema.followthemoney.tech/#LegalEntity">ftm:LegalEntity</a>,
+    <a target="_blank" href="https://id.oclc.org/worldcat/ontology/Agent">wco:Agent</a>,
+    <a target="_blank" href="http://www.wikidata.org/entity/Q35120">wd:Q35120</a>
+    </td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Usage:</th>
+    <td>Top-level concept in the scheme, not intended to be used directly for instances</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th colspan=2 style="text-align:center;"><a name="Organization" style="text-decoration: none">sz:Organization</a></th>
+  </tr>
+  <tr>
+    <th style="text-align:left;">URI:</th>
+    <td><code>https://github.com/senzing-garage/sz-semantics/wiki/ns#Organization</code></td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Definition:</th>
+    <td><em>Organization</em> is a social entity established to meet needs or pursue goals</td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Label:</th>
+    <td><em>Organization</em></td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Same as:</th>
+    <td>
+    <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
+    <a target="_blank" href="https://schema.followthemoney.tech/#Organization">ftm:Organization</a>,
+    <a target="_blank" href="https://id.oclc.org/worldcat/ontology/Organization">wco:Organization</a>,
+    <a target="_blank" href="http://www.wikidata.org/entity/Q43229">wd:Q43229</a>
+    </td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Super-class:</th>
+    <td>sz:Entity</td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Usage:</th>
+    <td>In <em>entity linking</em> workflows, this can be used as a label for <a target="_blank" href="https://github.com/urchade/GLiNER">zero-shot NER</a></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th colspan=2 style="text-align:center;"><a name="Person" style="text-decoration: none">sz:Person</a></th>
+  </tr>
+  <tr>
+    <th style="text-align:left;">URI:</th>
+    <td><code>https://github.com/senzing-garage/sz-semantics/wiki/ns#Person</code></td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Definition:</th>
+    <td><em>Person</em> is any single member of <em>Homo sapiens</em>, unique extant species of the genus <em>Homo</em></td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Label:</th>
+    <td><em>Person</em></td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Same as:</th>
+    <td>
+    <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
+    <a target="_blank" href="https://vocab.openownership.org/terms#Person">bods:Person</a>,
+    <a target="_blank" href="https://schema.followthemoney.tech/#Person">ftm:Person</a>,
+    <a target="_blank" href="https://id.oclc.org/worldcat/ontology/Person">wco:Person</a>,
+    <a target="_blank" href="http://www.wikidata.org/entity/Q5">wd:Q5</a>
+    </td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Super-class:</th>
+    <td>sz:Entity</td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Usage:</th>
+    <td>In <em>entity linking</em> workflows, this can be used as a label for <a target="_blank" href="https://github.com/urchade/GLiNER">zero-shot NER</a></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th colspan=2 style="text-align:center;"><a name="DataRecord" style="text-decoration: none">sz:DataRecord</a></th>
+  </tr>
+  <tr>
+    <th style="text-align:left;">URI:</th>
+    <td><code>https://github.com/senzing-garage/sz-semantics/wiki/ns#DataRecord</code></td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Definition:</th>
+    <td><em>Data Record</em> is a composite data type; an information block containing specific, identified fields</td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Label:</th>
+    <td><em>Data Record</em></td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Same as:</th>
+    <td>
+    <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
+    <a target="_blank" href="http://www.w3.org/ns/prov#Entity">prov:Entity</a>,
+    <a target="_blank" href="https://id.oclc.org/worldcat/ontology/TransactionalEvent">wco:TransactionalEvent</a>,
+    <a target="_blank" href="http://www.wikidata.org/entity/Q2470517">wd:Q2470517</a>
+    </td>
+  </tr>
+  <tr>
+    <th style="text-align:left;">Usage:</th>
+    <td>In typical usage, an instance will have properties pointing to a <em>named dataset</em> with a unique <em>foreign key</em></td>
+  </tr>
+</table>
+
+---
+
+## Predicates
+
+sz:lemma_phrase
+
+sz:match_key
+
+sz:match_level
+
+sz:member_of
+
+sz:ner_label
