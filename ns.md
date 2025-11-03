@@ -1,3 +1,4 @@
+
 # Metadata Application Profile
 
 ## Introduction
@@ -63,7 +64,7 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
     <a target="_blank" href="https://vocab.openownership.org/terms#Entity">bods:Entity</a>,
     <a target="_blank" href="https://schema.followthemoney.tech/#LegalEntity">ftm:LegalEntity</a>,
-    <a target="_blank" href="https://id.oclc.org/worldcat/ontology/Agent">wco:Agent</a>,
+    <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Agent">wco:Agent</a>,
     <a target="_blank" href="http://www.wikidata.org/entity/Q35120">wd:Q35120</a>
     </td>
   </tr>
@@ -94,7 +95,7 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <td>
     <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
     <a target="_blank" href="https://schema.followthemoney.tech/#Organization">ftm:Organization</a>,
-    <a target="_blank" href="https://id.oclc.org/worldcat/ontology/Organization">wco:Organization</a>,
+    <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Organization">wco:Organization</a>,
     <a target="_blank" href="http://www.wikidata.org/entity/Q43229">wd:Q43229</a>
     </td>
   </tr>
@@ -143,7 +144,7 @@ sz:96 a sz:Organization ;
     <th style="text-align:left;">Same as:</th>
     <td>
     <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
-    <a target="_blank" href="https://vocab.openownership.org/terms#Person">bods:Person</a>,
+    <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Person">bods:Person</a>,
     <a target="_blank" href="https://schema.followthemoney.tech/#Person">ftm:Person</a>,
     <a target="_blank" href="https://id.oclc.org/worldcat/ontology/Person">wco:Person</a>,
     <a target="_blank" href="http://www.wikidata.org/entity/Q5">wd:Q5</a>
@@ -201,7 +202,7 @@ sz:22 a sz:Person ;
     <td>
     <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
     <a target="_blank" href="http://www.w3.org/ns/prov#Entity">prov:Entity</a>,
-    <a target="_blank" href="https://id.oclc.org/worldcat/ontology/TransactionalEvent">wco:TransactionalEvent</a>,
+    <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Event/WorldCat_Transactional_Event">wco:TransactionalEvent</a>,
     <a target="_blank" href="http://www.wikidata.org/entity/Q2470517">wd:Q2470517</a>
     </td>
   </tr>
