@@ -2,8 +2,6 @@
 
 ## Introduction
 
-(**DRAFT**)
-
 The following provides a concise [SKOS-based taxonomy](https://www.w3.org/2004/02/skos/) used for representing the Senzing [_entity resolution_](https://senzing.com/what-is-entity-resolution/) (ER) results in the computable semantics of [RDF](https://www.w3.org/RDF/), based on the data mappings defined in the
 [_Senzing Entity Specification_](https://www.senzing.com/docs/entity_specification/).
 
