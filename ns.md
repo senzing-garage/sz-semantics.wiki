@@ -32,7 +32,7 @@ A _metadata application profile_ (MAP) is a specification which describes how me
 This provides a bridge between general-purpose metadata standards and the real-world practices for a given domain.
 Instead of inventing an entirely new metadata schema, a **MAP** serves to:
 
-* _select elements from existing metadata standards_ -- e.g., [SKOS](http://www.w3.org/2004/02/skos/core#), [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/), [BODS](https://standard.openownership.org/en/latest/standard/reference.html), etc.
+* _select elements from existing metadata standards_ -- e.g., [SKOS](https://www.w3.org/2009/08/skos-reference/skos.html#), [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/), [BODS](https://standard.openownership.org/en/latest/standard/reference.html), etc.
 * _refine the meaning of the elements used_ -- e.g., require that `dcterms:creator` must be a person, not an organization.
 * _constrain usage_ -- e.g., requiring particular fields, limiting values to controlled vocabularies, etc.
 * _extend with local elements as needed_.
@@ -60,7 +60,7 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
   <tr>
     <th style="text-align:left;">Same as:</th>
     <td>
-    <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
+    <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>,
     <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:Entity</a>,
     <a target="_blank" href="https://followthemoney.tech/explorer/schemata/LegalEntity/">ftm:LegalEntity</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Agent">wco:Agent</a>,
@@ -92,7 +92,7 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
   <tr>
     <th style="text-align:left;">Same as:</th>
     <td>
-    <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
+    <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>,
     <a target="_blank" href="https://followthemoney.tech/explorer/schemata/Organization/">ftm:Organization</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Organization">wco:Organization</a>,
     <a target="_blank" href="http://www.wikidata.org/entity/Q43229">wd:Q43229</a>
@@ -142,7 +142,7 @@ sz:96 a sz:Organization ;
   <tr>
     <th style="text-align:left;">Same as:</th>
     <td>
-    <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
+    <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>,
     <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:Person</a>,
     <a target="_blank" href="https://followthemoney.tech/explorer/schemata/Person/">ftm:Person</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Person">wco:Person</a>,
@@ -199,7 +199,7 @@ sz:22 a sz:Person ;
   <tr>
     <th style="text-align:left;">Same as:</th>
     <td>
-    <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
+    <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>,
     <a target="_blank" href="http://www.w3.org/ns/prov#Entity">prov:Entity</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Event/WorldCat_Transactional_Event">wco:TransactionalEvent</a>,
     <a target="_blank" href="http://www.wikidata.org/entity/Q2470517">wd:Q2470517</a>
@@ -236,6 +236,6 @@ sz:ds_customers a dcat:Dataset ;
 | --- | --- | --- | --- |
 | <a name="match_key" style="text-decoration:none;"></a>sz:match_key | <a target="_blank" href="#Entity">sz:Entity</a> | <a target="_blank" href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a> | which features matched when a record last was processed individually; see [_MATCH-KEY vs. Why_](https://senzing.zendesk.com/hc/en-us/articles/360041332914-MATCH-KEY-vs-Why) |
 | <a name="match_level" style="text-decoration:none;"></a>sz:match_level | <a target="_blank" href="#Entity">sz:Entity</a> | <a target="_blank" href="http://www.w3.org/2001/XMLSchema#integer">xsd:integer</a> | signifies how the source record contributes to this entity; see [_Understanding Match Levels_](https://senzing.zendesk.com/hc/en-us/articles/360002043333-Understanding-Match-Levels) |
-| <a name="lemma_phrase" style="text-decoration:none;"></a>sz:lemma_phrase | <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a> | <a target="_blank" href="http://www.w3.org/1999/02/22-rdf-syntax-ns#langString">rdf:langString</a> | a parsed, lemmatized noun phrase, used as a unique key for entities during <em>entity linking</em> |
-| <a name="ner_label" style="text-decoration:none;"></a>sz:ner_label | <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a> | <a target="_blank" href="http://www.w3.org/2001/XMLSchema#boolean">xsd:boolean</a> | indicates whether the <code>skos:prefLabel</code> value can be used as an NER label |
+| <a name="lemma_phrase" style="text-decoration:none;"></a>sz:lemma_phrase | <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a> | <a target="_blank" href="http://www.w3.org/1999/02/22-rdf-syntax-ns#langString">rdf:langString</a> | a parsed, lemmatized noun phrase, used as a unique key for entities during <em>entity linking</em> |
+| <a name="ner_label" style="text-decoration:none;"></a>sz:ner_label | <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a> | <a target="_blank" href="http://www.w3.org/2001/XMLSchema#boolean">xsd:boolean</a> | indicates whether the <code>skos:prefLabel</code> value can be used as an NER label |
 | <a name="member_of" style="text-decoration:none;"></a>sz:member_of | <a target="_blank" href="#Person">sz:Person</a> | <a target="_blank" href="#Organization">sz:Organization</a> | indicates when a person is known to be a member of an organization; same as <a target="_blank" href="https://id.oclc.org/worldcat/ontology/memberOf">wco:memberOf</a> |
