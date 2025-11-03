@@ -114,12 +114,12 @@ Example:
 sz:96 a sz:Organization ;
   skos:prefLabel "Univrsl Export Inc"@en ;
   sz:lemma_phrase "NOUN.univrsl NOUN.export NOUN.inc";
-  prov:wasDerivedFrom sz:customers_2072, sz:reference_2071 .
+  prov:wasDerivedFrom sz:ds_customers_2072, sz:ds_reference_2071 .
 
-sz:customers a dcat:Dataset ;
+sz:ds_customers a dcat:Dataset ;
   dc:identifier "customers" .
 
-sz:reference a dcat:Dataset ;
+sz:ds_reference a dcat:Dataset ;
   dc:identifier "reference" .
 
 [] rdf:object sz:96 ;
@@ -171,15 +171,15 @@ Example:
 sz:22 a sz:Person ;
   skos:prefLabel "Daniella Shaw"@en ;
   sz:lemma_phrase "NOUN.daniella NOUN.shaw" ;
-  prov:wasDerivedFrom sz:customers_1032, sz:customers_1033 .
+  prov:wasDerivedFrom sz:ds_customers_1032, sz:ds_customers_1033 .
 
-[] rdf:object sz:customers_1032 ;
+[] rdf:object sz:ds_customers_1032 ;
   rdf:predicate skos:exactMatch ;
   rdf:subject sz:22 ;
   sz:match_key "INITIAL" ;
   sz:match_level 0 .
 
-[] rdf:object sz:customers_1033 ;
+[] rdf:object sz:ds_customers_1033 ;
   rdf:predicate skos:exactMatch ;
   rdf:subject sz:22 ;
   sz:match_key "+NAME+DOB+PHONE" ;
@@ -220,15 +220,15 @@ sz:22 a sz:Person ;
 Example:
 
 ```rdf
-sz:customers_1032 a sz:DataRecord ;
+sz:ds_customers_1032 a sz:DataRecord ;
   dc:identifier "1032" ;
   skos:prefLabel "Daniella Shaw"@en ;
-  prov:wasQuotedFrom sz:customers .
+  prov:wasQuotedFrom sz:ds_customers .
 
-sz:customers_1033 a sz:DataRecord ;
+sz:ds_customers_1033 a sz:DataRecord ;
   dc:identifier "1033" ;
   skos:prefLabel "Shaw Daniella"@en ;
-  prov:wasQuotedFrom sz:customers .
+  prov:wasQuotedFrom sz:ds_customers .
 ```
 
 ---
