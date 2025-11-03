@@ -108,6 +108,27 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
   </tr>
 </table>
 
+Example:
+
+```rdf
+sz:96 a sz:Organization ;
+  skos:prefLabel "Univrsl Export Inc"@en ;
+  sz:lemma_phrase "NOUN.univrsl NOUN.export NOUN.inc";
+  prov:wasDerivedFrom sz:customers_2072, sz:reference_2071 .
+
+sz:customers a dcat:Dataset ;
+  dc:identifier "customers" .
+
+sz:reference a dcat:Dataset ;
+  dc:identifier "reference" .
+
+[] rdf:object sz:96 ;
+  rdf:predicate skos:related ;
+  rdf:subject sz:97 ;
+  sz:match_key "+REL_POINTER(:GLOBAL PARENT)" ;
+  sz:match_level 11 .
+```
+
 <table>
   <tr>
     <th colspan=2 style="text-align:center;"><a name="Person" style="text-decoration:none;"></a>sz:Person</th>
@@ -144,6 +165,27 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
   </tr>
 </table>
 
+Example:
+
+```rdf
+sz:22 a sz:Person ;
+  skos:prefLabel "Daniella Shaw"@en ;
+  sz:lemma_phrase "NOUN.daniella NOUN.shaw" ;
+  prov:wasDerivedFrom sz:customers_1032, sz:customers_1033 .
+
+[] rdf:object sz:customers_1032 ;
+  rdf:predicate skos:exactMatch ;
+  rdf:subject sz:22 ;
+  sz:match_key "INITIAL" ;
+  sz:match_level 0 .
+
+[] rdf:object sz:customers_1033 ;
+  rdf:predicate skos:exactMatch ;
+  rdf:subject sz:22 ;
+  sz:match_key "+NAME+DOB+PHONE" ;
+  sz:match_level 1 .
+```
+
 <table>
   <tr>
     <th colspan=2 style="text-align:center;"><a name="DataRecord" style="text-decoration:none;"></a>sz:DataRecord</th>
@@ -174,6 +216,20 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <td>In typical usage, an instance will have properties pointing to a <em>named dataset</em> with a unique <em>foreign key</em></td>
   </tr>
 </table>
+
+Example:
+
+```rdf
+sz:customers_1032 a sz:DataRecord ;
+  dc:identifier "1032" ;
+  skos:prefLabel "Daniella Shaw"@en ;
+  prov:wasQuotedFrom sz:customers .
+
+sz:customers_1033 a sz:DataRecord ;
+  dc:identifier "1033" ;
+  skos:prefLabel "Shaw Daniella"@en ;
+  prov:wasQuotedFrom sz:customers .
+```
 
 ---
 
