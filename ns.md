@@ -5,7 +5,7 @@
 The following provides a concise [SKOS-based taxonomy](https://www.w3.org/2004/02/skos/) used for representing the Senzing [_entity resolution_](https://senzing.com/what-is-entity-resolution/) (ER) results in the computable semantics of [RDF](https://www.w3.org/RDF/), based on the data mappings defined in the
 [_Senzing Entity Specification_](https://www.senzing.com/docs/entity_specification/).
 
-One intention is to provide a bridge into _controlled vocabularies_ used by Senzing partners, such as
+One intention is to align with popular _controlled vocabularies_ used by Senzing partners, such as
 [NIEM](https://webb.github.io/NIEM.github.io/tips-and-tricks/domain-modeling-guide/basics/) by [OASIS Open](https://www.oasis-open.org/),
 [FollowTheMoney](https://followthemoney.tech/) by [OpenSanctions](https://www.opensanctions.org/docs/), and the
 [Beneficial Ownership Data Standard](https://standard.openownership.org/en/latest/index.html) by [Open Ownership](https://www.openownership.org/).
@@ -62,7 +62,7 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <td>
     <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
     <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:Entity</a>,
-    <a target="_blank" href="https://schema.followthemoney.tech/#LegalEntity">ftm:LegalEntity</a>,
+    <a target="_blank" href="https://followthemoney.tech/explorer/schemata/LegalEntity/">ftm:LegalEntity</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Agent">wco:Agent</a>,
     <a target="_blank" href="http://www.wikidata.org/entity/Q35120">wd:Q35120</a>
     </td>
@@ -93,7 +93,7 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <th style="text-align:left;">Same as:</th>
     <td>
     <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
-    <a target="_blank" href="https://schema.followthemoney.tech/#Organization">ftm:Organization</a>,
+    <a target="_blank" href="https://followthemoney.tech/explorer/schemata/Organization/">ftm:Organization</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Organization">wco:Organization</a>,
     <a target="_blank" href="http://www.wikidata.org/entity/Q43229">wd:Q43229</a>
     </td>
@@ -144,7 +144,7 @@ sz:96 a sz:Organization ;
     <td>
     <a target="_blank" href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>,
     <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:Person</a>,
-    <a target="_blank" href="https://schema.followthemoney.tech/#Person">ftm:Person</a>,
+    <a target="_blank" href="https://followthemoney.tech/explorer/schemata/Person/">ftm:Person</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Person">wco:Person</a>,
     <a target="_blank" href="http://www.wikidata.org/entity/Q5">wd:Q5</a>
     </td>
