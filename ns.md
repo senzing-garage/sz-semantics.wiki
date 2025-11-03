@@ -116,12 +116,6 @@ sz:96 a sz:Organization ;
   sz:lemma_phrase "NOUN.univrsl NOUN.export NOUN.inc";
   prov:wasDerivedFrom sz:ds_customers_2072, sz:ds_reference_2071 .
 
-sz:ds_customers a dcat:Dataset ;
-  dc:identifier "customers" .
-
-sz:ds_reference a dcat:Dataset ;
-  dc:identifier "reference" .
-
 [] rdf:object sz:96 ;
   rdf:predicate skos:related ;
   rdf:subject sz:97 ;
@@ -229,6 +223,9 @@ sz:ds_customers_1033 a sz:DataRecord ;
   dc:identifier "1033" ;
   skos:prefLabel "Shaw Daniella"@en ;
   prov:wasQuotedFrom sz:ds_customers .
+
+sz:ds_customers a dcat:Dataset ;
+  dc:identifier "customers" .
 ```
 
 ---
