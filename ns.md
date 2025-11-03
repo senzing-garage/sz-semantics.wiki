@@ -112,15 +112,15 @@ Example:
 
 ```rdf
 sz:96 a sz:Organization ;
-  skos:prefLabel "Univrsl Export Inc"@en ;
-  sz:lemma_phrase "NOUN.univrsl NOUN.export NOUN.inc";
-  prov:wasDerivedFrom sz:ds_customers_2072, sz:ds_reference_2071 .
+   skos:prefLabel "Univrsl Export Inc"@en ;
+   sz:lemma_phrase "NOUN.univrsl NOUN.export NOUN.inc";
+   prov:wasDerivedFrom sz:ds_customers_2072, sz:ds_reference_2071 .
 
 [] rdf:object sz:96 ;
-  rdf:predicate skos:related ;
-  rdf:subject sz:97 ;
-  sz:match_key "+REL_POINTER(:GLOBAL PARENT)" ;
-  sz:match_level 11 .
+   rdf:predicate skos:related ;
+   rdf:subject sz:97 ;
+   sz:match_key "+REL_POINTER(:GLOBAL PARENT)" ;
+   sz:match_level 11 .
 ```
 
 <table>
@@ -163,21 +163,21 @@ Example:
 
 ```rdf
 sz:22 a sz:Person ;
-  skos:prefLabel "Daniella Shaw"@en ;
-  sz:lemma_phrase "NOUN.daniella NOUN.shaw" ;
-  prov:wasDerivedFrom sz:ds_customers_1032, sz:ds_customers_1033 .
+   skos:prefLabel "Daniella Shaw"@en ;
+   sz:lemma_phrase "NOUN.daniella NOUN.shaw" ;
+   prov:wasDerivedFrom sz:ds_customers_1032, sz:ds_customers_1033 .
 
 [] rdf:object sz:ds_customers_1032 ;
-  rdf:predicate skos:exactMatch ;
-  rdf:subject sz:22 ;
-  sz:match_key "INITIAL" ;
-  sz:match_level 0 .
+   rdf:predicate skos:exactMatch ;
+   rdf:subject sz:22 ;
+   sz:match_key "INITIAL" ;
+   sz:match_level 0 .
 
 [] rdf:object sz:ds_customers_1033 ;
-  rdf:predicate skos:exactMatch ;
-  rdf:subject sz:22 ;
-  sz:match_key "+NAME+DOB+PHONE" ;
-  sz:match_level 1 .
+   rdf:predicate skos:exactMatch ;
+   rdf:subject sz:22 ;
+   sz:match_key "+NAME+DOB+PHONE" ;
+   sz:match_level 1 .
 ```
 
 <table>
@@ -215,17 +215,17 @@ Example:
 
 ```rdf
 sz:ds_customers_1032 a sz:DataRecord ;
-  dc:identifier "1032" ;
-  skos:prefLabel "Daniella Shaw"@en ;
-  prov:wasQuotedFrom sz:ds_customers .
+   dc:identifier "1032" ;
+   skos:prefLabel "Daniella Shaw"@en ;
+   prov:wasQuotedFrom sz:ds_customers .
 
 sz:ds_customers_1033 a sz:DataRecord ;
-  dc:identifier "1033" ;
-  skos:prefLabel "Shaw Daniella"@en ;
-  prov:wasQuotedFrom sz:ds_customers .
+   dc:identifier "1033" ;
+   skos:prefLabel "Shaw Daniella"@en ;
+   prov:wasQuotedFrom sz:ds_customers .
 
 sz:ds_customers a dcat:Dataset ;
-  dc:identifier "customers" .
+   dc:identifier "customers" .
 ```
 
 ---
