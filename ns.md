@@ -60,11 +60,17 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <td><em>Entity</em></td>
   </tr>
   <tr>
+    <th style="text-align:left;">Type:</th>
+    <td>
+      <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>
+    </td>
+  </tr>
+  <tr>
     <th style="text-align:left;">Equiv Classes:</th>
     <td>
-    <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>,
+      <a target="_blank" href="https://niem.github.io/model/5.0/nc/EntityType/">nc:EntityType</a>,
+      <a target="_blank" href="https://followthemoney.tech/explorer/schemata/LegalEntity/">ftm:LegalEntity</a>,
     <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:Entity</a>,
-    <a target="_blank" href="https://followthemoney.tech/explorer/schemata/LegalEntity/">ftm:LegalEntity</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Agent">wco:Agent</a>
     </td>
   </tr>
@@ -100,9 +106,15 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <td>sz:Entity</td>
   </tr>
   <tr>
+    <th style="text-align:left;">Type:</th>
+    <td>
+      <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>
+    </td>
+  </tr>
+  <tr>
     <th style="text-align:left;">Equiv Classes:</th>
     <td>
-    <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>,
+    <a target="_blank" href="https://niem.github.io/model/5.0/nc/OrganizationType/">nc:OrganizationType</a>,
     <a target="_blank" href="https://followthemoney.tech/explorer/schemata/Organization/">ftm:Organization</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Organization">wco:Organization</a>
     </td>
@@ -154,11 +166,17 @@ sz:96 a sz:Organization ;
     <td>sz:Entity</td>
   </tr>
   <tr>
+    <th style="text-align:left;">Type:</th>
+    <td>
+      <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>
+    </td>
+  </tr>
+  <tr>
     <th style="text-align:left;">Equiv Classes:</th>
     <td>
-    <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>,
-    <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:Person</a>,
+    <a target="_blank" href="https://niem.github.io/model/5.0/nc/PersonType/">nc:PersonType</a>,
     <a target="_blank" href="https://followthemoney.tech/explorer/schemata/Person/">ftm:Person</a>,
+    <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:Person</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Person">wco:Person</a>
     </td>
   </tr>
@@ -211,9 +229,14 @@ sz:22 a sz:Person ;
     <td><em>Data Record</em></td>
   </tr>
   <tr>
+    <th style="text-align:left;">Type:</th>
+    <td>
+      <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>
+    </td>
+  </tr>
+  <tr>
     <th style="text-align:left;">Equiv Classes:</th>
     <td>
-    <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>,
     <a target="_blank" href="http://www.w3.org/ns/prov#Entity">prov:Entity</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Event/WorldCat_Transactional_Event">wco:TransactionalEvent</a>
     </td>
