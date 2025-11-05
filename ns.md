@@ -1,6 +1,7 @@
 # Metadata Application Profile
 
 ## Introduction
+(**DRAFT**)
 
 The following provides a concise [SKOS-based taxonomy](https://www.w3.org/2004/02/skos/) used for representing the Senzing [_entity resolution_](https://senzing.com/what-is-entity-resolution/) (ER) results in the computable semantics of [RDF](https://www.w3.org/RDF/), based on the [data mappings](https://github.com/Senzing/mapper-ai) defined in the
 [_Senzing Entity Specification_](https://www.senzing.com/docs/entity_specification/).
@@ -32,7 +33,7 @@ A _metadata application profile_ (MAP) is a specification which describes how me
 This provides a bridge between general-purpose metadata standards and the real-world practices for a given domain.
 Instead of inventing an entirely new metadata schema, a **MAP** serves to:
 
-* _select elements from existing metadata standards_ -- e.g., [SKOS](https://www.w3.org/2009/08/skos-reference/skos.html#), [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/), [BODS](https://standard.openownership.org/en/latest/standard/reference.html), etc.
+* _select elements from existing metadata standards_ -- e.g., [SKOS](https://www.w3.org/2009/08/skos-reference/skos.html#), [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/), [WCO](https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/), etc.
 * _refine the meaning of the elements used_ -- e.g., require that `dcterms:creator` must be a person, not an organization.
 * _constrain usage_ -- e.g., requiring particular fields, limiting values to controlled vocabularies, etc.
 * _extend with local elements as needed_.
@@ -60,15 +61,15 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <td><em>Entity</em></td>
   </tr>
   <tr>
-    <th style="text-align:left;">Type:</th>
+    <th style="text-align:left;">Types:</th>
     <td>
-      <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>
+      <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>,
+      <a target="_blank" href="https://niem.github.io/model/5.0/nc/EntityType/">nc:EntityType</a>
     </td>
   </tr>
   <tr>
     <th style="text-align:left;">Equiv Classes:</th>
     <td>
-      <a target="_blank" href="https://niem.github.io/model/5.0/nc/EntityType/">nc:EntityType</a>,
       <a target="_blank" href="https://followthemoney.tech/explorer/schemata/LegalEntity/">ftm:LegalEntity</a>,
     <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:Entity</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Agent">wco:Agent</a>
@@ -103,18 +104,18 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
   </tr>
   <tr>
     <th style="text-align:left;">Super Class:</th>
-    <td>sz:Entity</td>
+    <td><a href="#Entity">sz:Entity</a></td>
   </tr>
   <tr>
-    <th style="text-align:left;">Type:</th>
+    <th style="text-align:left;">Types:</th>
     <td>
-      <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>
+      <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>,
+      <a target="_blank" href="https://niem.github.io/model/5.0/nc/OrganizationType/">nc:OrganizationType</a>
     </td>
   </tr>
   <tr>
     <th style="text-align:left;">Equiv Classes:</th>
     <td>
-    <a target="_blank" href="https://niem.github.io/model/5.0/nc/OrganizationType/">nc:OrganizationType</a>,
     <a target="_blank" href="https://followthemoney.tech/explorer/schemata/Organization/">ftm:Organization</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Organization">wco:Organization</a>
     </td>
@@ -163,18 +164,18 @@ sz:96 a sz:Organization ;
   </tr>
   <tr>
     <th style="text-align:left;">Super Class:</th>
-    <td>sz:Entity</td>
+    <td><a href="#Entity">sz:Entity</a></td>
   </tr>
   <tr>
-    <th style="text-align:left;">Type:</th>
+    <th style="text-align:left;">Types:</th>
     <td>
-      <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>
+      <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>,
+      <a target="_blank" href="https://niem.github.io/model/5.0/nc/PersonType/">nc:PersonType</a>
     </td>
   </tr>
   <tr>
     <th style="text-align:left;">Equiv Classes:</th>
     <td>
-    <a target="_blank" href="https://niem.github.io/model/5.0/nc/PersonType/">nc:PersonType</a>,
     <a target="_blank" href="https://followthemoney.tech/explorer/schemata/Person/">ftm:Person</a>,
     <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:Person</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Person">wco:Person</a>
@@ -229,7 +230,7 @@ sz:22 a sz:Person ;
     <td><em>Data Record</em></td>
   </tr>
   <tr>
-    <th style="text-align:left;">Type:</th>
+    <th style="text-align:left;">Types:</th>
     <td>
       <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a>
     </td>
