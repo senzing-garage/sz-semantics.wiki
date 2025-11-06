@@ -128,21 +128,6 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
   </tr>
 </table>
 
-Example:
-
-```rdf
-sz:96 a sz:Organization ;
-   skos:prefLabel "Univrsl Export Inc"@en ;
-   sz:lemma_phrase "NOUN.univrsl NOUN.export NOUN.inc"@en ;
-   prov:wasDerivedFrom sz:ds_customers_2072, sz:ds_reference_2071 .
-
-[] rdf:object sz:96 ;
-   rdf:predicate skos:related ;
-   rdf:subject sz:97 ;
-   sz:match_key "+REL_POINTER(:GLOBAL PARENT)" ;
-   sz:match_level 11 .
-```
-
 <table>
   <tr>
     <th colspan=2 style="text-align:center;"><a name="Person" style="text-decoration:none;"></a>sz:Person</th>
@@ -189,27 +174,6 @@ sz:96 a sz:Organization ;
   </tr>
 </table>
 
-Example:
-
-```rdf
-sz:22 a sz:Person ;
-   skos:prefLabel "Daniella Shaw"@en ;
-   sz:lemma_phrase "NOUN.daniella NOUN.shaw"@en ;
-   prov:wasDerivedFrom sz:ds_customers_1032, sz:ds_customers_1033 .
-
-[] rdf:object sz:ds_customers_1032 ;
-   rdf:predicate skos:exactMatch ;
-   rdf:subject sz:22 ;
-   sz:match_key "INITIAL" ;
-   sz:match_level 0 .
-
-[] rdf:object sz:ds_customers_1033 ;
-   rdf:predicate skos:exactMatch ;
-   rdf:subject sz:22 ;
-   sz:match_key "+NAME+DOB+PHONE" ;
-   sz:match_level 1 .
-```
-
 <table>
   <tr>
     <th colspan=2 style="text-align:center;"><a name="DataRecord" style="text-decoration:none;"></a>sz:DataRecord</th>
@@ -250,7 +214,41 @@ sz:22 a sz:Person ;
   </tr>
 </table>
 
-Example:
+---
+
+## Example Usage
+
+```rdf
+sz:96 a sz:Organization ;
+   skos:prefLabel "Univrsl Export Inc"@en ;
+   sz:lemma_phrase "NOUN.univrsl NOUN.export NOUN.inc"@en ;
+   prov:wasDerivedFrom sz:ds_customers_2072, sz:ds_reference_2071 .
+
+[] rdf:object sz:96 ;
+   rdf:predicate skos:related ;
+   rdf:subject sz:97 ;
+   sz:match_key "+REL_POINTER(:GLOBAL PARENT)" ;
+   sz:match_level 11 .
+```
+
+```rdf
+sz:22 a sz:Person ;
+   skos:prefLabel "Daniella Shaw"@en ;
+   sz:lemma_phrase "NOUN.daniella NOUN.shaw"@en ;
+   prov:wasDerivedFrom sz:ds_customers_1032, sz:ds_customers_1033 .
+
+[] rdf:object sz:ds_customers_1032 ;
+   rdf:predicate skos:exactMatch ;
+   rdf:subject sz:22 ;
+   sz:match_key "INITIAL" ;
+   sz:match_level 0 .
+
+[] rdf:object sz:ds_customers_1033 ;
+   rdf:predicate skos:exactMatch ;
+   rdf:subject sz:22 ;
+   sz:match_key "+NAME+DOB+PHONE" ;
+   sz:match_level 1 .
+```
 
 ```rdf
 sz:ds_customers_1032 a sz:DataRecord ;
@@ -274,7 +272,7 @@ sz:ds_customers a dcat:Dataset ;
 | predicate | domain | range | definition |
 | --- | --- | --- | --- |
 | <a name="match_key" style="text-decoration:none;"></a>sz:match_key | <a target="_blank" href="#Entity">sz:Entity</a> | <a target="_blank" href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#string">xsd:string</a> | indicates which features matched when a record was last processed individually; see [_MATCH-KEY vs. Why_](https://senzing.zendesk.com/hc/en-us/articles/360041332914-MATCH-KEY-vs-Why) |
-| <a name="match_level" style="text-decoration:none;"></a>sz:match_level | <a target="_blank" href="#Entity">sz:Entity</a> | <a target="_blank" href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#integer">xsd:integer</a> | describes how the source record contributes to this entity; see [_Understanding Match Levels_](https://senzing.zendesk.com/hc/en-us/articles/360002043333-Understanding-Match-Levels) |
+| <a name="match_level" style="text-decoration:none;"></a>sz:match_level | <a target="_blank" href="#Entity">sz:Entity</a> | <a target="_blank" href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#string">xsd:string</a> | describes how the source record contributes to this entity; see [_Understanding Match Levels_](https://senzing.zendesk.com/hc/en-us/articles/360002043333-Understanding-Match-Levels) |
 | <a name="lemma_phrase" style="text-decoration:none;"></a>sz:lemma_phrase | <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a> | <a target="_blank" href="http://www.w3.org/1999/02/22-rdf-syntax-ns#langString">rdf:langString</a> | a parsed, lemmatized noun phrase, used as a unique identifier in <em>entity linking</em> |
 | <a name="ner_label" style="text-decoration:none;"></a>sz:ner_label | <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a> | <a target="_blank" href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#boolean">xsd:boolean</a> | indicates whether the <code>skos:prefLabel</code> value can be used as an NER label |
 | <a name="member_of" style="text-decoration:none;"></a>sz:member_of | <a target="_blank" href="#Person">sz:Person</a> | <a target="_blank" href="#Organization">sz:Organization</a> | indicates when a person is known to be a member of an organization; equivalent class <a target="_blank" href="https://id.oclc.org/worldcat/ontology/memberOf">wco:memberOf</a> |
