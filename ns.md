@@ -24,7 +24,7 @@ Effectively, this creates as a domain-specific [_thesaurus_](https://senzing.com
 _Namespace:_ <https://github.com/senzing-garage/sz-semantics/wiki/ns#>  
 _Suggested prefix:_ [`sz:`](https://prefix.cc/sz)  
 _Source:_ <https://github.com/senzing-garage/sz-semantics/blob/main/domain.ttl>  
-_Updated:_ 2015-11-03  
+_Updated:_ 2015-11-06  
 _Authors:_ [Paco Nathan](https://github.com/ceteri), [Jessica Talisman](https://github.com/503jmt), [Jeff Butcher](https://github.com/jbutcher21)
 
 ### Purpose of this document
@@ -71,7 +71,7 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <th style="text-align:left;">Equiv Classes:</th>
     <td>
       <a target="_blank" href="https://followthemoney.tech/explorer/schemata/LegalEntity/">ftm:LegalEntity</a>,
-    <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:Entity</a>,
+    <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:EntityType</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Agent">wco:Agent</a>
     </td>
   </tr>
@@ -139,7 +139,7 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
   <tr>
     <th style="text-align:left;">Definition:</th>
     <td>
-    <em>Person</em> is any single member of <em>Homo sapiens</em>, unique extant species of the genus <em>Homo</em>;
+    <em>Person</em> represents an individual human being, distinct from some type of corporation, which may encompass real or deceased people, or their pseudonyms;
     see <a target="_blank" href="http://www.wikidata.org/entity/Q5">wd:Q5</a>
     </td>
   </tr>
@@ -162,7 +162,7 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <th style="text-align:left;">Equiv Classes:</th>
     <td>
     <a target="_blank" href="https://followthemoney.tech/explorer/schemata/Person/">ftm:Person</a>,
-    <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:Person</a>,
+    <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:PersonType</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Person">wco:Person</a>
     </td>
   </tr>
@@ -203,6 +203,7 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <th style="text-align:left;">Equiv Classes:</th>
     <td>
     <a target="_blank" href="http://www.w3.org/ns/prov#Entity">prov:Entity</a>,
+    <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#record-details">bods:RecordDetails</a>,
     <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Event/WorldCat_Transactional_Event">wco:TransactionalEvent</a>
     </td>
   </tr>
@@ -334,6 +335,6 @@ sz:ds_reference a dcat:Dataset ;
 
 ## Validation
 
-The [SHACL](https://www.w3.org/TR/shacl/) shape constrain rules in the 
+The [SHACL](https://www.w3.org/TR/shacl/) shape constraint rules in the 
 [`shacl.ttl`](https://github.com/senzing-garage/sz-semantics/blob/main/shacl.ttl) file
 can be used as a basis for validating a SKOS thesaurus generated from Senzing entity resolution results.
