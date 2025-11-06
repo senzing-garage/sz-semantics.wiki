@@ -72,7 +72,8 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <td>
       <a target="_blank" href="https://followthemoney.tech/explorer/schemata/LegalEntity/">ftm:LegalEntity</a>,
     <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:EntityType</a>,
-    <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Agent">wco:Agent</a>
+    <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Agent">wco:Agent</a>,
+    <a target="_blank" href="https://sparontologies.github.io/foaf/current/foaf.html#d4e585">foaf:Agent</a>
     </td>
   </tr>
   <tr>
@@ -117,7 +118,8 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <th style="text-align:left;">Equiv Classes:</th>
     <td>
     <a target="_blank" href="https://followthemoney.tech/explorer/schemata/Organization/">ftm:Organization</a>,
-    <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Organization">wco:Organization</a>
+    <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Organization">wco:Organization</a>,
+    <a target="_blank" href="https://sparontologies.github.io/foaf/current/foaf.html#d4e693">foaf:Organization</a>    
     </td>
   </tr>
   <tr>
@@ -163,7 +165,8 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
     <td>
     <a target="_blank" href="https://followthemoney.tech/explorer/schemata/Person/">ftm:Person</a>,
     <a target="_blank" href="https://vocab.openownership.org/pages/1_datamodel.html#types-and-subtypes">bods:PersonType</a>,
-    <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Person">wco:Person</a>
+    <a target="_blank" href="https://help.oclc.org/Metadata_Services/WorldCat_ontology_guidelines_and_standards/WorldCat_Agent/WorldCat_Person">wco:Person</a>,
+    <a target="_blank" href="https://sparontologies.github.io/foaf/current/foaf.html#d4e714">foaf:Person</a>
     </td>
   </tr>
   <tr>
