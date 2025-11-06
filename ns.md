@@ -216,63 +216,124 @@ Instead of inventing an entirely new metadata schema, a **MAP** serves to:
 
 ---
 
-## Example Usage
-
-```rdf
-sz:96 a sz:Organization ;
-   skos:prefLabel "Univrsl Export Inc"@en ;
-   sz:lemma_phrase "NOUN.univrsl NOUN.export NOUN.inc"@en ;
-   prov:wasDerivedFrom sz:ds_customers_2072, sz:ds_reference_2071 .
-
-[] rdf:object sz:96 ;
-   rdf:predicate skos:related ;
-   rdf:subject sz:97 ;
-   sz:match_key "+REL_POINTER(:GLOBAL PARENT)" ;
-   sz:match_level 11 .
-```
-
-```rdf
-sz:22 a sz:Person ;
-   skos:prefLabel "Daniella Shaw"@en ;
-   sz:lemma_phrase "NOUN.daniella NOUN.shaw"@en ;
-   prov:wasDerivedFrom sz:ds_customers_1032, sz:ds_customers_1033 .
-
-[] rdf:object sz:ds_customers_1032 ;
-   rdf:predicate skos:exactMatch ;
-   rdf:subject sz:22 ;
-   sz:match_key "INITIAL" ;
-   sz:match_level 0 .
-
-[] rdf:object sz:ds_customers_1033 ;
-   rdf:predicate skos:exactMatch ;
-   rdf:subject sz:22 ;
-   sz:match_key "+NAME+DOB+PHONE" ;
-   sz:match_level 1 .
-```
-
-```rdf
-sz:ds_customers_1032 a sz:DataRecord ;
-   dc:identifier "1032" ;
-   skos:prefLabel "Daniella Shaw"@en ;
-   prov:wasQuotedFrom sz:ds_customers .
-
-sz:ds_customers_1033 a sz:DataRecord ;
-   dc:identifier "1033" ;
-   skos:prefLabel "Shaw Daniella"@en ;
-   prov:wasQuotedFrom sz:ds_customers .
-
-sz:ds_customers a dcat:Dataset ;
-   dc:identifier "customers" .
-```
-
----
-
 ## Predicates
 
 | predicate | domain | range | definition |
 | --- | --- | --- | --- |
 | <a name="match_key" style="text-decoration:none;"></a>sz:match_key | <a target="_blank" href="#Entity">sz:Entity</a> | <a target="_blank" href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#string">xsd:string</a> | indicates which features matched when a record was last processed individually; see [_MATCH-KEY vs. Why_](https://senzing.zendesk.com/hc/en-us/articles/360041332914-MATCH-KEY-vs-Why) |
-| <a name="match_level" style="text-decoration:none;"></a>sz:match_level | <a target="_blank" href="#Entity">sz:Entity</a> | <a target="_blank" href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#string">xsd:string</a> | describes how the source record contributes to this entity; see [_Understanding Match Levels_](https://senzing.zendesk.com/hc/en-us/articles/360002043333-Understanding-Match-Levels) |
+| <a name="match_level" style="text-decoration:none;"></a>sz:match_level | <a target="_blank" href="#Entity">sz:Entity</a> | <a target="_blank" href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#string">xsd:string</a> | describes how the data record contributes to this entity; see [_Understanding Match Levels_](https://senzing.zendesk.com/hc/en-us/articles/360002043333-Understanding-Match-Levels) |
 | <a name="lemma_phrase" style="text-decoration:none;"></a>sz:lemma_phrase | <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a> | <a target="_blank" href="http://www.w3.org/1999/02/22-rdf-syntax-ns#langString">rdf:langString</a> | a parsed, lemmatized noun phrase, used as a unique identifier in <em>entity linking</em> |
 | <a name="ner_label" style="text-decoration:none;"></a>sz:ner_label | <a target="_blank" href="https://www.w3.org/2009/08/skos-reference/skos.html#Concept">skos:Concept</a> | <a target="_blank" href="https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#boolean">xsd:boolean</a> | indicates whether the <code>skos:prefLabel</code> value can be used as an NER label |
 | <a name="member_of" style="text-decoration:none;"></a>sz:member_of | <a target="_blank" href="#Person">sz:Person</a> | <a target="_blank" href="#Organization">sz:Organization</a> | indicates when a person is known to be a member of an organization; equivalent class <a target="_blank" href="https://id.oclc.org/worldcat/ontology/memberOf">wco:memberOf</a> |
+
+---
+
+## Examples
+
+### Entity Instances
+Entity instances of type `sz:Organization` or `sz:Person` must each have one or more `prov:wasDerivedFrom` properties linking to `sz:DataRecord` instances.
+For each data record, the entity instance must describe these required properties:
+
+  - `skos:exactMatch`, `skos:closeMatch`, or `skos:related` to describe the likelihood of the relation
+  - `sz:match_level` and `sz:match_key` describing how the data record contributes to the entity and which features were used in entity resolution
+
+An entity instance may also have optional properties:
+
+  - `skos:prefLabel` -- if the entity name is known
+  - `sz:lemma_phrase` -- if the entity name is known, and natural language processing is being used with _entity linking_
+
+In addition, entity instances may have properties associated with their respective equivalent classes, such as an [LEI code](https://search.gleif.org/#/search/) for `sz:Organization` entities or [VIAF identifiers](https://viaf.org/) for `sz:Person` entities.
+
+### Data Record Instances
+Instances of `sz:DataRecord` must describe these required properties:
+
+  - `prov:wasQuotedFrom` linking to an instance of a named data source
+  - `dc:identifier` for the _foreign key_ of the record in that data source
+
+Each named data source must be an instance of `dcat:Dataset` with the required property `dc:identifier` as its record namespace used in Senzing.
+
+There may be other optional properties associated with _data governance_ or _content management_ practices such as _data mesh_, _data catalogs_, _semantic layer_ frameworks, and so on.
+
+### Example RDF Triples
+The RDF triples in the following example show two instances of `sz:Organization` and one instance of `sz:Person` which link to four `sz:DataRecord` instances, which in turn come from two named data sources:
+
+```rdf
+sz:1 a sz:Organization ;
+    skos:prefLabel "Univrsl Exports USA"@en ;
+    prov:wasDerivedFrom sz:ds_customers_1001,
+        sz:ds_reference_5150 .
+
+[] rdf:subject sz:1 ;
+    rdf:predicate skos:exactMatch ;
+    rdf:object sz:ds_customers_1001 ;
+    sz:match_key "INITIAL" ;
+    sz:match_level "INITIAL" .
+
+[] rdf:subject sz:1 ;
+    rdf:predicate skos:exactMatch ;
+    rdf:object sz:ds_reference_5150 ;
+    sz:match_key "+ADDRESS+PHONE+LIKELY_NAME" ;
+    sz:match_level "RESOLVED" .
+
+sz:ds_customers_1001 a sz:DataRecord ;
+    prov:wasQuotedFrom sz:ds_customers ;
+    dc:identifier "1001" .
+
+sz:ds_reference_5150 a sz:DataRecord ;
+    prov:wasQuotedFrom sz:ds_reference ;
+    dc:identifier "5150" .
+
+[] rdf:subject sz:1 ;
+    rdf:predicate skos:closeMatch ;
+    rdf:object sz:2 ;
+    sz:match_key "+ADDRESS+LIKELY_NAME" ;
+    sz:match_level "POSSIBLY_SAME" .
+
+sz:2 a sz:Organization ;
+    skos:prefLabel "Universal Exports Worldwide"@en ;
+    prov:wasDerivedFrom sz:ds_customers_1002 .
+
+[] rdf:subject sz:1 ;
+    rdf:predicate skos:related ;
+    rdf:object sz:3 ;
+    sz:match_key "+REL_POINTER(:OWNS 60%)" ;
+    sz:match_level "DISCLOSED" .
+
+[] rdf:subject sz:2 ;
+    rdf:predicate skos:exactMatch ;
+    rdf:object sz:ds_customers_1002 ;
+    sz:match_key "INITIAL" ;
+    sz:match_level "INITIAL" .
+
+sz:ds_customers_1002 a sz:DataRecord ;
+    prov:wasQuotedFrom sz:ds_customers ;
+    dc:identifier "1002" .
+
+sz:3 a sz:Person ;
+    skos:prefLabel "Jie Wang"@en ;
+    prov:wasDerivedFrom sz:ds_customers_1003 .
+
+[] rdf:subject sz:3 ;
+    rdf:predicate skos:exactMatch ;
+    rdf:object sz:ds_customers_1003 ;
+    sz:match_key "INITIAL" ;
+    sz:match_level "INITIAL" .
+
+sz:ds_customers_1003 a sz:DataRecord ;
+    prov:wasQuotedFrom sz:ds_customers ;
+    dc:identifier "1003" .
+
+sz:ds_customers a dcat:Dataset ;
+    dc:identifier "customers" .
+
+sz:ds_reference a dcat:Dataset ;
+    dc:identifier "reference" .
+```
+
+---
+
+## Validation
+
+The [SHACL](https://www.w3.org/TR/shacl/) shape constrain rules in the 
+[`shacl.ttl`](https://github.com/senzing-garage/sz-semantics/blob/main/shacl.ttl) file
+can be used as a basis for validating a SKOS thesaurus generated from Senzing entity resolution results.
