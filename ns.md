@@ -1,7 +1,6 @@
 # Metadata Application Profile
 
 ## Introduction
-(**DRAFT**)
 
 The following provides a concise [SKOS-based taxonomy](https://www.w3.org/2004/02/skos/) used for representing the Senzing [_entity resolution_](https://senzing.com/what-is-entity-resolution/) (ER) results in the computable semantics of [RDF](https://www.w3.org/RDF/), based on the [data mappings](https://github.com/Senzing/mapper-ai) defined in the
 [_Senzing Entity Specification_](https://www.senzing.com/docs/entity_specification/).
@@ -24,7 +23,7 @@ Effectively, this creates as a domain-specific [_thesaurus_](https://senzing.com
 _Namespace:_ <https://github.com/senzing-garage/sz-semantics/wiki/ns#>  
 _Suggested prefix:_ [`sz:`](https://prefix.cc/sz)  
 _Source:_ <https://github.com/senzing-garage/sz-semantics/blob/main/domain.ttl>  
-_Updated:_ 2015-11-06  
+_Updated:_ 2025-11-06  
 _Authors:_ [Paco Nathan](https://github.com/ceteri), [Jessica Talisman](https://github.com/503jmt), [Jeff Butcher](https://github.com/jbutcher21)
 
 ### Purpose of this document
